@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>学習管理システム | 青山数学学習サポート</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+
+      <div class="logo">A</div>
+
+      <div>
+        <h1>AOYAMA</h1>
+        <p>数学学習サポート</p>
+      </div>
+
+    </div>
+
+    <div class="profile">
+
+      <div class="avatar">S</div>
+
+      <div>
+        <strong>生徒 No.001</strong>
+        <p id="studentGrade">中学1年生</p>
+      </div>
+
+    </div>
+
+    <p class="menu-label">LEARNING MENU</p>
+
+    <nav>
+
+      <button class="nav-button active"
+              data-page="dashboard">
+        ▦　ダッシュボード
+      </button>
+
+      <button class="nav-button"
+              data-page="roadmap">
+        ◇　長期学習計画
+      </button>
+
+      <button class="nav-button"
+              data-page="monthly">
+        ▤　月間学習計画
+      </button>
+
+      <button class="nav-button"
+              data-page="curriculum">
+        ✓　単元別進捗
+      </button>
+
+      <button class="nav-button"
+              data-page="grades">
+        ↗　成績管理
+      </button>
+
+      <button class="nav-button"
+              data-page="homework">
+        ▧　宿題・教材管理
+      </button>
+
+      <button class="nav-button"
+              data-page="settings">
+        ⚙　データ管理
+      </button>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+      <a href="https://lin.ee/58F4rRh"
+         target="_blank"
+         rel="noopener noreferrer">
+        講師に相談する ↗
+      </a>
+
+      <a href="../index.html">
+        ← 公式ホームページ
+      </a>
+
+    </div>
+
+  </aside>
+
+
+  <div id="overlay"
+       class="overlay"
+       hidden></div>
+
+
+  <main>
+
+    <header class="topbar">
+
+      <div class="header-left">
+
+        <button id="menuButton"
+                aria-label="メニューを開く"
+                aria-expanded="false">☰</button>
+
+        <span>LEARNING MANAGEMENT SYSTEM</span>
+
+      </div>
+
+      <span id="today"></span>
+
+    </header>
+
+
+    <div class="container">
+
+
+      <!-- =========================
+           DASHBOARD
+      ========================== -->
+
+      <section class="page active" id="dashboard">
+
+        <div class="hero">
+
+          <p class="eyebrow">PERSONAL LEARNING PLAN</p>
+
+          <h2>未来から逆算する学習計画。</h2>
+
+          <p>
+            中学数学の先取り学習から、
+            高校受験に向けた実戦対策まで。
+          </p>
+
+          <button class="white-button"
+                  data-open="monthly">
+            月間学習計画を見る →
+          </button>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+          <article class="stat">
+
+            <p>今月の授業実施状況</p>
+
+            <h2 id="monthlyCount">0 / 4</h2>
+
+            <small id="dashboardMonthLabel"></small>
+
+          </article>
+
+
+          <article class="stat">
+
+            <p>中学数学の進捗</p>
+
+            <h2 id="juniorProgress">0%</h2>
+
+            <small>修了単元数ベース</small>
+
+          </article>
+
+
+          <article class="stat">
+
+            <p>最新テスト点数</p>
+
+            <h2 id="latestScore">―</h2>
+
+            <small id="scoreDifference">未登録</small>
+
+          </article>
+
+
+          <article class="stat">
+
+            <p>全指導計画の進捗</p>
+
+            <h2 id="totalLessons">0 / 108</h2>
+
+            <small>2027年1月〜2029年3月</small>
+
+          </article>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">PERFORMANCE</p>
+              <h2>成績の推移</h2>
+            </div>
+
+            <button class="secondary-button"
+                    data-open="grades">
+              成績管理
+            </button>
+
+          </div>
+
+          <div id="dashboardGradeChart"
+               class="grade-chart"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">GOALS</p>
+              <h2>長期学習目標</h2>
+            </div>
+
+          </div>
+
+
+          <div class="goal">
+
+            <span class="goal-icon">01</span>
+
+            <div class="goal-content">
+              <h3>中学2年生の範囲修了</h3>
+              <p>目標：2027年7月</p>
+            </div>
+
+            <span class="tag">先取り学習</span>
+
+          </div>
+
+
+          <div class="goal">
+
+            <span class="goal-icon">02</span>
+
+            <div class="goal-content">
+              <h3>中学数学全範囲修了</h3>
+              <p>目標：2028年1月</p>
+            </div>
+
+            <span class="tag">全範囲修了</span>
+
+          </div>
+
+
+          <div class="goal">
+
+            <span class="goal-icon">03</span>
+
+            <div class="goal-content">
+              <h3>中学数学総復習</h3>
+              <p>2028年2月〜3月</p>
+            </div>
+
+            <span class="tag">定着期間</span>
+
+          </div>
+
+
+          <div class="goal">
+
+            <span class="goal-icon">04</span>
+
+            <div class="goal-content">
+              <h3>高校受験対策</h3>
+              <p>2028年4月〜2029年3月</p>
+            </div>
+
+            <span class="tag">入試対策</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">MONTHLY PLAN</p>
+              <h2 id="dashboardMonth"></h2>
+            </div>
+
+            <button class="secondary-button"
+                    data-open="monthly">
+              詳細を見る
+            </button>
+
+          </div>
+
+          <div id="dashboardLessons"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">PROGRESS</p>
+              <h2>学年別学習進捗</h2>
+            </div>
+
+            <button class="secondary-button"
+                    data-open="curriculum">
+              詳細を見る
+            </button>
+
+          </div>
+
+          <div id="progressOverview"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">HOMEWORK</p>
+              <h2>最近登録した宿題</h2>
+            </div>
+
+            <button class="secondary-button"
+                    data-open="homework">
+              一覧を見る
+            </button>
+
+          </div>
+
+          <div id="recentHomework"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           ROADMAP
+      ========================== -->
+
+      <section class="page" id="roadmap">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">LONG TERM PLAN</p>
+
+          <h2>長期学習計画</h2>
+
+          <p>2027年1月〜2029年3月・全108回</p>
+
+        </div>
+
+        <div id="roadmapList"></div>
+
+      </section>
+
+
+      <!-- =========================
+           MONTHLY
+      ========================== -->
+
+      <section class="page" id="monthly">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">MONTHLY STUDY PLAN</p>
+
+          <h2>月間学習計画</h2>
+
+          <p>授業内容・理解度・宿題・指導記録を管理</p>
+
+        </div>
+
+
+        <div class="panel month-control">
+
+          <button id="prevMonth"
+                  class="secondary-button">
+            ← 前月
+          </button>
+
+          <select id="monthSelect"
+                  aria-label="対象月"></select>
+
+          <button id="nextMonth"
+                  class="secondary-button">
+            翌月 →
+          </button>
+
+          <button id="printButton"
+                  class="primary-button">
+            印刷・PDF保存
+          </button>
+
+        </div>
+
+
+        <div class="panel month-summary">
+
+          <h2 id="monthTitle"></h2>
+
+          <p id="monthStage"></p>
+
+          <div class="progress-track">
+
+            <div id="monthlyBar"
+                 class="progress-fill"></div>
+
+          </div>
+
+          <p id="monthCompletion"></p>
+
+        </div>
+
+        <div id="lessonList"></div>
+
+      </section>
+
+
+      <!-- =========================
+           CURRICULUM
+      ========================== -->
+
+      <section class="page" id="curriculum">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">CURRICULUM</p>
+
+          <h2>単元別進捗管理</h2>
+
+          <p>学習状況と理解度を記録</p>
+
+        </div>
+
+        <div id="curriculumList"></div>
+
+      </section>
+
+
+      <!-- =========================
+           GRADES
+      ========================== -->
+
+      <section class="page" id="grades">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">PERFORMANCE RECORD</p>
+
+          <h2>成績管理</h2>
+
+          <p>定期テスト・模擬試験の結果を記録</p>
+
+        </div>
+
+
+        <div class="stats-grid">
+
+          <article class="stat">
+            <p>最新の点数</p>
+            <h2 id="gradeLatest">―</h2>
+          </article>
+
+          <article class="stat">
+            <p>前回比</p>
+            <h2 id="gradeChange">―</h2>
+          </article>
+
+          <article class="stat">
+            <p>本人の平均点</p>
+            <h2 id="gradeAverage">―</h2>
+          </article>
+
+          <article class="stat">
+            <p>最高点</p>
+            <h2 id="gradeBest">―</h2>
+          </article>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">SCORE TREND</p>
+              <h2>数学の成績推移</h2>
+            </div>
+
+          </div>
+
+          <div id="gradeChart"
+               class="grade-chart"></div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <h3>目標点数</h3>
+
+          <div class="inline-fields">
+
+            <input type="number"
+                   id="targetScore"
+                   min="0"
+                   max="100"
+                   placeholder="目標点数">
+
+            <span>点 / 100点</span>
+
+          </div>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">NEW RECORD</p>
+              <h2>テスト結果を登録</h2>
+            </div>
+
+          </div>
+
+          <form id="gradeForm">
+
+            <div class="form-grid">
+
+              <label class="field">
+
+                <span>テスト名</span>
+
+                <input type="text"
+                       id="testName"
+                       placeholder="例：学年末テスト"
+                       required>
+
+              </label>
+
+
+              <label class="field">
+
+                <span>実施日</span>
+
+                <input type="date"
+                       id="testDate"
+                       required>
+
+              </label>
+
+
+              <label class="field">
+
+                <span>得点（100点満点）</span>
+
+                <input type="number"
+                       id="testScore"
+                       min="0"
+                       max="100"
+                       required>
+
+              </label>
+
+
+              <label class="field">
+
+                <span>学校平均点（任意）</span>
+
+                <input type="number"
+                       id="testAverage"
+                       min="0"
+                       max="100"
+                       step="0.1">
+
+              </label>
+
+
+              <label class="field full-width">
+
+                <span>振り返り</span>
+
+                <textarea id="testComment"
+                          placeholder="苦手分野・計算ミスなど"></textarea>
+
+              </label>
+
+            </div>
+
+            <button type="submit"
+                    class="primary-button submit-button">
+
+              テスト結果を登録する
+
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">HISTORY</p>
+              <h2>過去のテスト結果</h2>
+            </div>
+
+          </div>
+
+          <div id="gradeHistory"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HOMEWORK
+      ========================== -->
+
+      <section class="page" id="homework">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">HOMEWORK ARCHIVE</p>
+
+          <h2>宿題・教材管理</h2>
+
+          <p>過去に作成した宿題・問題集・解答を管理</p>
+
+        </div>
+
+
+        <div class="stats-grid homework-stats">
+
+          <article class="stat">
+            <p>登録ファイル数</p>
+            <h2 id="homeworkCount">0件</h2>
+          </article>
+
+          <article class="stat">
+            <p>未完了の宿題</p>
+            <h2 id="homeworkRemaining">0件</h2>
+          </article>
+
+          <article class="stat">
+            <p>完了した宿題</p>
+            <h2 id="homeworkCompleted">0件</h2>
+          </article>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">UPLOAD</p>
+              <h2>宿題・教材を登録</h2>
+            </div>
+
+          </div>
+
+
+          <form id="homeworkForm">
+
+            <div class="form-grid">
+
+              <label class="field">
+
+                <span>教材名（省略可能）</span>
+
+                <input type="text"
+                       id="homeworkTitle"
+                       placeholder="例：立体図形総合問題集">
+
+              </label>
+
+
+              <label class="field">
+
+                <span>配布日・教材の日付</span>
+
+                <input type="date"
+                       id="homeworkDate"
+                       required>
+
+              </label>
+
+
+              <label class="field">
+
+                <span>対象学年・単元</span>
+
+                <select id="homeworkUnit"></select>
+
+              </label>
+
+
+              <label class="field">
+
+                <span>種類</span>
+
+                <select id="homeworkType">
+
+                  <option value="宿題">宿題</option>
+                  <option value="教科書">教科書</option>
+                  <option value="問題集">問題集</option>
+                  <option value="解答・解説">解答・解説</option>
+                  <option value="確認テスト">確認テスト</option>
+
+                </select>
+
+              </label>
+
+
+              <label class="upload-area full-width">
+
+                <span class="upload-icon">↑</span>
+
+                <strong>ファイルを選択する</strong>
+
+                <small>
+                  PDF・PNG・JPEG・WebP
+                  （1ファイル20MBまで）
+                </small>
+
+                <input type="file"
+                       id="homeworkFile"
+                       accept=".pdf,.png,.jpg,.jpeg,.webp"
+                       multiple
+                       required>
+
+              </label>
+
+
+              <label class="field full-width">
+
+                <span>備考</span>
+
+                <textarea id="homeworkNote"
+                          placeholder="宿題の範囲・提出日など"></textarea>
+
+              </label>
+
+
+              <label class="check-label full-width">
+
+                <input type="checkbox"
+                       id="homeworkDone">
+
+                すでに完了した宿題として登録
+
+              </label>
+
+            </div>
+
+
+            <button type="submit"
+                    id="uploadButton"
+                    class="primary-button submit-button">
+
+              ファイルを登録する
+
+            </button>
+
+            <p id="uploadStatus"
+               class="status-message"
+               aria-live="polite"></p>
+
+          </form>
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="section-heading">
+
+            <div>
+              <p class="eyebrow">ARCHIVE</p>
+              <h2>登録済みの宿題・教材</h2>
+            </div>
+
+          </div>
+
+
+          <div class="filter-grid">
+
+            <input type="search"
+                   id="homeworkSearch"
+                   placeholder="教材名・単元から検索">
+
+            <select id="homeworkFilter">
+
+              <option value="all">すべての種類</option>
+              <option value="宿題">宿題</option>
+              <option value="教科書">教科書</option>
+              <option value="問題集">問題集</option>
+              <option value="解答・解説">解答・解説</option>
+              <option value="確認テスト">確認テスト</option>
+
+            </select>
+
+          </div>
+
+          <div id="homeworkList"></div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           SETTINGS
+      ========================== -->
+
+      <section class="page" id="settings">
+
+        <div class="page-heading">
+
+          <p class="eyebrow">SETTINGS</p>
+
+          <h2>データ管理</h2>
+
+        </div>
+
+
+        <div class="panel">
+
+          <h3>バックアップ・復元</h3>
+
+          <p class="description">
+            学習計画、成績、指導記録、登録した教材ファイルを
+            バックアップできます。
+          </p>
+
+          <div class="button-group">
+
+            <button id="exportButton"
+                    class="primary-button">
+              バックアップを保存
+            </button>
+
+            <label class="secondary-button file-button">
+
+              バックアップを読み込む
+
+              <input type="file"
+                     id="importFile"
+                     accept=".json,application/json"
+                     hidden>
+
+            </label>
+
+          </div>
+
+          <p class="status-message"
+             id="backupStatus"
+             aria-live="polite"></p>
+
+        </div>
+
+
+        <div class="panel">
+
+          <h3>データの初期化</h3>
+
+          <p class="description">
+            登録した学習記録・成績・教材をすべて削除します。
+          </p>
+
+          <button id="resetButton"
+                  class="danger-button">
+            データを初期化する
+          </button>
+
+        </div>
+
+
+        <div class="panel">
+
+          <h3>保存について</h3>
+
+          <p class="description">
+            データは現在のブラウザ・端末内に保存されます。
+            他の端末には自動的に同期されません。
+            定期的なバックアップをおすすめします。
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <footer>
+
+        <p id="saveStatus"
+           aria-live="polite">
+          ブラウザ内保存
+        </p>
+
+        <p>© 青山数学学習サポート</p>
+
+      </footer>
+
+    </div>
+
+  </main>
+
+  <section id="printSheet"></section>
+
+</body>
+
+</html>
